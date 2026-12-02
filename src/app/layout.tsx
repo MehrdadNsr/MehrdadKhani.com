@@ -10,40 +10,40 @@ import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
 
+const TITLE = "Mehrdad Khani | AI products, agents & automation";
+const DESC =
+  "I build AI products end to end: Vazne (live on the App Store), CelTip, Telegram bots, multi-agent tooling and research on voice AI. Toronto.";
+const GA_ID = "G-E50PFBPNTZ";
+
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
-  title: {
-    default: DATA.name,
-    template: `%s | ${DATA.name}`,
-  },
-  description: DATA.description,
+  title: { default: TITLE, template: `%s | ${DATA.name}` },
+  description: DESC,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `${DATA.name}`,
-    description: DATA.description,
+    title: TITLE,
+    description: DESC,
     url: DATA.url,
-    siteName: `${DATA.name}`,
-    locale: "en_US",
+    siteName: DATA.name,
+    locale: "en_CA",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Mehrdad Khani: AI products, agents and automation" }],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  twitter: {
-    title: `${DATA.name}`,
-    card: "summary_large_image",
-  },
-  verification: {
-    google: "",
-    yandex: "",
-  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og.png"] },
+  robots: { index: true, follow: true },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Mehrdad Khani",
+  url: "https://mehrdadkhani.com/",
+  image: "https://mehrdadkhani.com/me.webp",
+  jobTitle: "AI product builder",
+  address: { "@type": "PostalAddress", addressLocality: "Toronto", addressRegion: "ON", addressCountry: "CA" },
+  description: DESC,
+  sameAs: ["https://www.linkedin.com/in/Mehrdad-Khani", "https://github.com/MehrdadNsr", "https://trafactor.com/"],
+  knowsAbout: ["AI agents", "LLM applications", "RAG", "Workflow automation", "n8n", "Mobile apps"],
 };
 
 export default function RootLayout({
@@ -53,6 +53,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`,
+          }}
+        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+      </head>
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased relative",

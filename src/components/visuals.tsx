@@ -134,6 +134,17 @@ export function Visual({ kind }: { kind: string }) {
       return <Chat dark lines={[{ me: true, t: "▶ 0:24 clip" }, { t: "Found the source 🎯" }, { t: "Full video · 41:07 ↗" }]} />;
     case "playlist":
       return <Chat lines={[{ me: true, t: "/import @music_channel" }, { t: "Found 312 songs" }, { t: "♪ Playlist ready on Spotify" }]} />;
+    case "rag":
+      return (
+        <Chat
+          dark
+          lines={[
+            { me: true, t: "How do we approve a big deletion?" },
+            { t: "Only Mehrdad approves it, alone, with a fresh code." },
+            { t: "Source: SOP · Hard rules §1" },
+          ]}
+        />
+      );
     case "lieyer":
       return (
         <div className="absolute inset-0 grid grid-cols-2 gap-2 bg-[#212121] p-4 text-[11px]">

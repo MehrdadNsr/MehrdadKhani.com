@@ -20,6 +20,7 @@ export type Project = {
   started: string; // YYYY-MM-DD
   liveSince?: string; // YYYY-MM-DD, drives the live day counter
   href?: string;
+  store?: string;
   repo?: string;
   commits?: number;
   tags: string[];
@@ -57,6 +58,8 @@ export const DATA = {
     "React Native / Expo",
     "Supabase",
     "Cloudflare Workers",
+    "RAG",
+    "n8n",
     "Telegram bots",
     "Product scoping",
     "QA & red-teaming",
@@ -143,6 +146,7 @@ export const GROUPS: Group[] = [
         started: "2026-09-24",
         liveSince: "2026-11-12",
         href: "https://vazne.app",
+        store: "https://apps.apple.com/app/id6815885757",
         commits: 1390,
         tags: ["React Native", "Expo", "Cloudflare", "AI coach"],
         focus: ["product", "mobile", "ai"],
@@ -185,6 +189,27 @@ export const GROUPS: Group[] = [
         ],
         accent: "from-emerald-500 via-teal-500 to-cyan-600",
         glyph: "M",
+      },
+      {
+        slug: "sop-assistant",
+        visual: "rag",
+        title: "SOP Assistant",
+        tagline: "Ask the rulebook, get the answer with its source",
+        description:
+          "A RAG assistant over Trafactor's operating procedures, inside Telegram. Ask how something is done and it answers from the right SOP, quoting the section it used, so agents and people follow the same rules.",
+        status: "live",
+        statusNote: "Internal",
+        started: "2026-10-22",
+        liveSince: "2026-11-18",
+        tags: ["RAG", "Telegram", "Supabase"],
+        focus: ["agents", "automation", "operations"],
+        stages: [
+          { label: "SOP system written", date: "2026-10", done: true },
+          { label: "SOPs finalized", date: "2026-11-18", done: true },
+          { label: "RAG live in Telegram", date: "2026-11", done: true },
+        ],
+        accent: "from-cyan-600 via-sky-600 to-blue-700",
+        glyph: "S",
       },
       {
         slug: "multi-ai",
