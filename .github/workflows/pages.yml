@@ -24,24 +24,29 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      # Publish the site only. Agent/internal files (CLAUDE.md, AGENTS.md, README and other
-      # *.md notes, .claude/, tools/, tests/, package.json) stay in the repo but are never served.
-      - name: Assemble site files
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build (static export to out/)
+        run: pnpm build
+      - name: Add domain and Jekyll bypass
         run: |
-          set -euo pipefail
-          rsync -a \
-            --exclude='_site/' --exclude='.git/' --exclude='.github/' --exclude='.claude/' \
-            --exclude='.gitignore' --exclude='.nojekyll' --exclude='*.md' \
-            --exclude='tools/' --exclude='tests/' \
-            --exclude='package.json' --exclude='package-lock.json' \
-            ./ _site/
-          find _site -type f | sort
+          cp CNAME out/CNAME
+          touch out/.nojekyll
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '_site'
+          path: 'out'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

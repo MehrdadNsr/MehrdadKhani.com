@@ -1,0 +1,351 @@
+import { Icons } from "@/components/icons";
+import { HomeIcon, LayersIcon, FlaskConicalIcon } from "lucide-react";
+
+export type Status = "live" | "beta" | "building" | "private";
+
+export type Stage = {
+  label: string;
+  date: string; // YYYY-MM or YYYY-MM-DD; "≈" shown when approx is true
+  approx?: boolean;
+  done: boolean;
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  status: Status;
+  statusNote?: string;
+  started: string; // YYYY-MM-DD
+  liveSince?: string; // YYYY-MM-DD, drives the live day counter
+  href?: string;
+  repo?: string;
+  commits?: number;
+  tags: string[];
+  focus: string[]; // used by ?for=<company> to bring matching work to the top
+  stages: Stage[];
+  accent: string; // tailwind gradient classes for the card header
+  visual: string;
+  glyph: string;
+};
+
+export type Group = {
+  id: string;
+  label: string;
+  title: string;
+  blurb: string;
+  projects: Project[];
+};
+
+export const DATA = {
+  name: "Mehrdad Khani",
+  initials: "MK",
+  url: "https://mehrdadkhani.com",
+  location: "Greater Toronto Area",
+  description:
+    "I build AI products end to end — from the first prompt to the App Store.",
+  summary:
+    "I run [Trafactor](https://trafactor.com), my personal AI lab, where I design, build and ship my own products with a team of AI agents: a workout app that is live on the App Store, an AI exam-prep site, Telegram bots and the agent tooling that holds it all together. Before AI, I spent years in biopharma manufacturing. That is where my habit comes from: test everything, write it down, and ship nothing nobody has checked.",
+  avatarUrl: "/me.webp",
+  skills: [
+    "Claude Code",
+    "Multi-agent workflows",
+    "Prompt & skill design",
+    "MCP",
+    "Next.js",
+    "React Native / Expo",
+    "Supabase",
+    "Cloudflare Workers",
+    "Telegram bots",
+    "Product scoping",
+    "QA & red-teaming",
+  ],
+  navbar: [
+    { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "#work", icon: LayersIcon, label: "Work" },
+    { href: "#research", icon: FlaskConicalIcon, label: "Research" },
+  ],
+  contact: {
+    email: "hi@mehrdadkhani.com",
+    social: {
+      GitHub: {
+        name: "GitHub",
+        url: "https://github.com/MehrdadNsr",
+        icon: Icons.github,
+        navbar: true,
+      },
+      LinkedIn: {
+        name: "LinkedIn",
+        url: "https://www.linkedin.com/in/Mehrdad-Khani",
+        icon: Icons.linkedin,
+        navbar: true,
+      },
+      Email: {
+        name: "Email",
+        url: "mailto:hi@mehrdadkhani.com",
+        icon: Icons.email,
+        navbar: true,
+      },
+    },
+  },
+} as const;
+
+// Per-company landing: mehrdadkhani.com/?for=<key>
+export const AUDIENCES: Record<string, { name: string; line: string; focus: string[] }> = {
+  bsc: {
+    name: "BSC",
+    line: "The work closest to operations automation is first: agents that sort, check and hand off, with a person approving every step.",
+    focus: ["automation", "agents", "operations"],
+  },
+};
+
+export const GROUPS: Group[] = [
+  {
+    id: "products",
+    label: "Products",
+    title: "Shipped products",
+    blurb: "Real apps with real users, built and run end to end.",
+    projects: [
+      {
+        slug: "celtip",
+        visual: "celtip",
+        title: "CelTip",
+        tagline: "AI exam prep for CELPIP",
+        description:
+          "An AI coach for the CELPIP English test. It grades writing tasks the way examiners do, gives feedback in the learner's own language, and focuses practice on the prompts most likely to come up.",
+        status: "beta",
+        statusNote: "Private beta",
+        started: "2026-09-25",
+        href: "https://celtip.com",
+        commits: 32,
+        tags: ["Next.js", "LLM grading", "Multilingual", "Payments"],
+        focus: ["product", "ai"],
+        stages: [
+          { label: "First prototype", date: "2026-09", done: true },
+          { label: "Rebuild from scratch", date: "2026-10", done: true },
+          { label: "Competitor analysis & pricing", date: "2026-11", done: true },
+          { label: "Security check", date: "2026-11", done: true },
+          { label: "Public launch", date: "2026-12", approx: true, done: false },
+        ],
+        accent: "from-sky-500 via-indigo-500 to-violet-600",
+        glyph: "C",
+      },
+      {
+        slug: "vazne",
+        visual: "vazne",
+        title: "Vazne",
+        tagline: "Bilingual workout companion",
+        description:
+          "A workout app in Persian and English: import a plan (even one written by ChatGPT), log one set at a time, rest timers, partner workouts and an AI coach. Live on the App Store; Android in closed testing.",
+        status: "live",
+        statusNote: "iOS live · Android in testing",
+        started: "2026-09-24",
+        liveSince: "2026-11-12",
+        href: "https://vazne.app",
+        commits: 1390,
+        tags: ["React Native", "Expo", "Cloudflare", "AI coach"],
+        focus: ["product", "mobile", "ai"],
+        stages: [
+          { label: "First build", date: "2026-09", done: true },
+          { label: "Android closed test", date: "2026-10-30", done: true },
+          { label: "iOS on the App Store", date: "2026-11-12", done: true },
+          { label: "Server moved to Cloudflare", date: "2026-11", done: true },
+          { label: "Android public release", date: "2026-12", approx: true, done: false },
+        ],
+        accent: "from-orange-500 via-rose-500 to-fuchsia-600",
+        glyph: "V",
+      },
+    ],
+  },
+  {
+    id: "agents",
+    label: "Agents & skills",
+    title: "Agents, skills and tooling",
+    blurb: "The machinery behind the products: how I split work across AIs and keep them honest.",
+    projects: [
+      {
+        slug: "agent-room",
+        visual: "room",
+        title: "Matrix Agent Room",
+        tagline: "One room, several AI agents",
+        description:
+          "A shared workspace where several AI assistants work on the same task with written rules for who speaks, who checks and who hands off. Built to test coordination, and to log where it breaks.",
+        status: "live",
+        started: "2026-10-29",
+        liveSince: "2026-11-01",
+        repo: "https://github.com/MehrdadNsr/matrix-infra",
+        commits: 13,
+        tags: ["Matrix", "Multi-agent", "Hetzner"],
+        focus: ["agents", "automation", "operations"],
+        stages: [
+          { label: "Room and rules", date: "2026-10", done: true },
+          { label: "Agents connected", date: "2026-11", done: true },
+          { label: "Coordination tests", date: "2026-11", done: true },
+        ],
+        accent: "from-emerald-500 via-teal-500 to-cyan-600",
+        glyph: "M",
+      },
+      {
+        slug: "multi-ai",
+        visual: "delegate",
+        title: "Multi-AI Delegation",
+        tagline: "A skill for splitting work across AIs",
+        description:
+          "An open-source Claude skill that decides which AI should do which part of a job (Claude, ChatGPT, Gemini and others) and writes the hand-off for each one.",
+        status: "live",
+        started: "2026-10-09",
+        liveSince: "2026-10-09",
+        repo: "https://github.com/MehrdadNsr/multi-ai-delegation",
+        commits: 22,
+        tags: ["Claude skill", "Open source"],
+        focus: ["agents", "automation"],
+        stages: [
+          { label: "First version", date: "2026-10", done: true },
+          { label: "Published on GitHub", date: "2026-10", done: true },
+          { label: "Refined from real use", date: "2026-11", done: true },
+        ],
+        accent: "from-amber-400 via-orange-500 to-red-500",
+        glyph: "D",
+      },
+      {
+        slug: "emotion-layer",
+        visual: "emotion",
+        title: "Emotion Layer Lab",
+        tagline: "An emotional layer for AI replies",
+        description:
+          "An open-source skill built on Anthropic's emotion research: before answering, the model reads the moment and lets a small blend of emotions shape its reply, with evals for honesty under pressure.",
+        status: "live",
+        started: "2026-10-13",
+        liveSince: "2026-10-14",
+        repo: "https://github.com/MehrdadNsr/emotion-layer-lab",
+        tags: ["Claude skill", "Evals", "Open source"],
+        focus: ["ai", "research"],
+        stages: [
+          { label: "v1 → v2.3 in one day", date: "2026-10-13", done: true },
+          { label: "Live voice red-team", date: "2026-10-14", done: true },
+          { label: "v0.2.0 published", date: "2026-11", done: true },
+        ],
+        accent: "from-pink-500 via-rose-500 to-red-500",
+        glyph: "E",
+      },
+    ],
+  },
+  {
+    id: "bots",
+    label: "Bots",
+    title: "Telegram bots",
+    blurb: "Small tools that remove a daily annoyance, built in a day or two each.",
+    projects: [
+      {
+        slug: "drive-bot",
+        visual: "drive",
+        title: "Trafactor Download",
+        tagline: "Telegram file → Google Drive stream",
+        description:
+          "Forward a Telegram file or send a direct link and get back a link that streams at Google Drive speed. Runs on my own server; next it learns to pull from X and Instagram.",
+        status: "live",
+        started: "2026-12-01",
+        liveSince: "2026-12-01",
+        tags: ["Telegram", "Google Drive", "Hetzner"],
+        focus: ["automation"],
+        stages: [
+          { label: "Built and deployed", date: "2026-12-01", done: true },
+          { label: "Social links via yt-dlp", date: "2026-12", approx: true, done: false },
+        ],
+        accent: "from-blue-500 via-sky-500 to-cyan-500",
+        glyph: "↓",
+      },
+      {
+        slug: "video-source",
+        visual: "video",
+        title: "Video Source Finder",
+        tagline: "Find the full video behind a clip",
+        description:
+          "Forward a short clip and the bot finds the original full-length video, so a clip in a chat becomes something you can actually watch.",
+        status: "live",
+        started: "2026-11-16",
+        liveSince: "2026-11-17",
+        repo: "https://github.com/MehrdadNsr/AI-Youtube-Video-Finder-telegram-bot",
+        commits: 8,
+        tags: ["Telegram", "Search", "Open source"],
+        focus: ["automation"],
+        stages: [
+          { label: "Built", date: "2026-11-16", done: true },
+          { label: "Live", date: "2026-11-17", done: true },
+        ],
+        accent: "from-violet-500 via-purple-500 to-fuchsia-500",
+        glyph: "▶",
+      },
+      {
+        slug: "playlist-bot",
+        visual: "playlist",
+        title: "Playlist Bot",
+        tagline: "Telegram songs → Spotify playlist",
+        description:
+          "Turns years of songs shared in a Telegram chat or channel into a Spotify playlist. Used by me, my brother and friends; a public, open-source version is next.",
+        status: "private",
+        statusNote: "Friends & family",
+        started: "2026-11-01",
+        tags: ["Telegram", "Spotify API"],
+        focus: ["automation"],
+        stages: [
+          { label: "Private version", date: "2026-11", approx: true, done: true },
+          { label: "Public mini app", date: "2027", approx: true, done: false },
+        ],
+        accent: "from-green-500 via-emerald-500 to-teal-500",
+        glyph: "♪",
+      },
+    ],
+  },
+  {
+    id: "research",
+    label: "Research",
+    title: "Research & experiments",
+    blurb: "Things I tested because I wanted to know, then wrote up so others can check.",
+    projects: [
+      {
+        slug: "lieyer",
+        visual: "lieyer",
+        title: "ChatGPT Voice LIEyer",
+        tagline: "What the voice says vs. what the model wrote",
+        description:
+          "A 479-message voice session showing ChatGPT's voice layer changing facts the backend model had written, such as a different day and time. Full transcript, English translation and six findings, published with a LinkedIn write-up.",
+        status: "live",
+        started: "2026-11-17",
+        liveSince: "2026-11-18",
+        repo: "https://github.com/MehrdadNsr/ChatGPT-Voice-LIEyer",
+        commits: 15,
+        tags: ["Voice AI", "Evaluation", "Open data"],
+        focus: ["research", "ai"],
+        stages: [
+          { label: "Long voice session", date: "2026-11-17", done: true },
+          { label: "Findings + repo published", date: "2026-11-18", done: true },
+          { label: "Controlled re-test", date: "2026-12", approx: true, done: false },
+        ],
+        accent: "from-zinc-700 via-zinc-800 to-black",
+        glyph: "“",
+      },
+      {
+        slug: "galaxy",
+        visual: "galaxy",
+        title: "Trafactor Galaxy",
+        tagline: "My projects as a living 3D galaxy",
+        description:
+          "Every project is a planet; the more work done, the closer it orbits the sun. Built with a team of AI agents and running as my desktop wallpaper.",
+        status: "live",
+        started: "2026-11-10",
+        liveSince: "2026-11-11",
+        href: "https://trafactor.com/galaxy",
+        tags: ["Three.js", "3D", "Data viz"],
+        focus: ["product"],
+        stages: [
+          { label: "Concept", date: "2026-11-10", done: true },
+          { label: "Live + wallpaper mode", date: "2026-11-11", done: true },
+        ],
+        accent: "from-indigo-600 via-purple-700 to-slate-900",
+        glyph: "✦",
+      },
+    ],
+  },
+];
