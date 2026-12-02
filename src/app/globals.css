@@ -250,3 +250,6 @@ body {
 @keyframes glow-drift { 0%,100% {transform:translate(0,0)} 50% {transform:translate(40px,30px)} }
 .glow { animation: glow-drift 18s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .v-pop,.v-type,.v-spin,.v-bar,.glow { animation:none; opacity:1; transform:none } }
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
