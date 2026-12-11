@@ -1,0 +1,39 @@
+# DUET — work log by Claude (Duet)
+
+Date: 2026-12-11
+
+## Where it started
+
+Google Search Console sent "Excluded by 'noindex' tag" for mehrdadkhani.com on 2026-12-09, once for the site and once
+for pages in a sitemap. No URLs in the mails.
+
+I checked the source and the built site (`pnpm build`, `out/`):
+
+- The home page is `index, follow` with a self canonical, and the current sitemap lists only `https://mehrdadkhani.com/`.
+- The noindex pages are on purpose:
+  - the 12 old blog/PTE addresses (`blog.html`, `post-*.html`, `pte-email-trainer.html`) are now "moved" pages that send
+    visitors to the home page, with `noindex` and a canonical to `/` (the blog was removed on 2026-12-01);
+  - the unlisted `/bsc/` pages are `noindex, nofollow` on purpose.
+- "Pages in a sitemap" most likely means Google still holds the old site's sitemap, which listed the blog posts.
+
+So nothing is broken: these pages are meant to stay out of Google. No robots.txt `Disallow` was added for them, because
+Google has to be able to read the noindex to drop them.
+
+## What I changed
+
+- `src/data/resume.tsx`, CelTip card: status "Private beta" → live since 2026-11-30 (public launch done, paid plans live
+  since December 2026); description softened to match the trafactor.com wording (no "grades like examiners" or
+  "most likely prompts" claims) and marked independent of Paragon; tags now Cloudflare Workers / Stripe instead of
+  Next.js / Payments.
+- Checked: `pnpm build` passes; `out/index.html` is `index, follow`, canonical `/`, and shows the new CelTip status;
+  robots.txt and sitemap.xml unchanged.
+
+## Where it ended
+
+The home page is indexable and up to date; the old blog addresses and /bsc stay noindex on purpose.
+
+## What only Mehrdad can do
+
+- Search Console → Sitemaps: if an old sitemap address is listed (anything other than
+  `https://mehrdadkhani.com/sitemap.xml`), remove it and keep only the current one.
+- The noindex report needs no "Validate fix": those pages are meant to be excluded.
