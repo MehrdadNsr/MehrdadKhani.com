@@ -37,3 +37,10 @@ The home page is indexable and up to date; the old blog addresses and /bsc stay 
 - Search Console → Sitemaps: if an old sitemap address is listed (anything other than
   `https://mehrdadkhani.com/sitemap.xml`), remove it and keep only the current one.
 - The noindex report needs no "Validate fix": those pages are meant to be excluded.
+
+## 2026-12-11: Bing, Yandex and IndexNow
+
+- Bing Webmaster Tools: site imported from Google Search Console; sitemap https://mehrdadkhani.com/sitemap.xml (imported from Google) submitted.
+- Yandex Webmaster: site added. Verification: file public/yandex_cbf15ee77317afbd.html. The Verify button in Yandex is Mehrdad's to press (it accepts Yandex's user agreement).
+- IndexNow: key file `/47cf6a436b549232062caab0739e6308.txt` (same key on all of Mehrdad's sites; IndexNow keys are public by design). Ping changed URLs with
+  `https://api.indexnow.org/indexnow?url=<URL>&key=47cf6a436b549232062caab0739e6308` (Bing, Yandex, Seznam, Naver all share IndexNow).
