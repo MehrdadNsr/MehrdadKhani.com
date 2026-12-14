@@ -10,9 +10,9 @@ import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
 
-const TITLE = "Mer Khani | Architect of the Agentic World";
+const TITLE = "Mer Khani | AI Architect";
 const DESC =
-  "Architect of the Agentic World. I build where humans and AI agents live together: TRAP, a next-generation internet (patents pending), Vazne (live on the App Store), CelTip, multi-agent tooling and research on agent language. Toronto.";
+  "AI architect and founder of Trafactor. I build where humans and AI agents live together: TRAP, a next-generation internet (patents pending), Vazne (live on the App Store), CelTip, multi-agent tooling and research on agent language. Toronto.";
 const GA_ID = "G-E50PFBPNTZ";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: DATA.name,
     locale: "en_CA",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Mer Khani: Architect of the Agentic World" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Mer Khani: AI Architect" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og.png"] },
   robots: { index: true, follow: true },
@@ -48,7 +48,7 @@ const personJsonLd = {
   alternateName: ["Mehrdad Khani", "Mehrdad Nasrollahkhani", "Mehrdad Nasrollah Khani"],
   url: "https://mehrdadkhani.com/",
   image: "https://mehrdadkhani.com/me.webp",
-  jobTitle: "Architect of the Agentic World",
+  jobTitle: "AI Architect",
   worksFor: { "@type": "Organization", name: "Trafactor", url: "https://trafactor.com/" },
   address: { "@type": "PostalAddress", addressLocality: "Toronto", addressRegion: "ON", addressCountry: "CA" },
   description: DESC,
