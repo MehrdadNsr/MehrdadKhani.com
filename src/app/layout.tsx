@@ -10,9 +10,9 @@ import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
 
-const TITLE = "Mehrdad Khani | AI products, agents & automation";
+const TITLE = "Mehrdad Khani | Architect of the Agentic World";
 const DESC =
-  "I build AI products end to end: Vazne (live on the App Store), CelTip, Telegram bots, multi-agent tooling and research on voice AI. Toronto.";
+  "Architect of the Agentic World. I build where humans and AI agents live together: TRAP, a next-generation internet (patents pending), Vazne (live on the App Store), CelTip, multi-agent tooling and research on agent language. Toronto.";
 const GA_ID = "G-E50PFBPNTZ";
 
 export const metadata: Metadata = {

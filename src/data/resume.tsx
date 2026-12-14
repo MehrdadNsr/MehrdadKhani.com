@@ -45,9 +45,9 @@ export const DATA = {
   url: "https://mehrdadkhani.com",
   location: "Greater Toronto Area",
   description:
-    "I build AI products end to end — from the first prompt to the App Store.",
+    "Architect of the Agentic World: building how humans and AI agents connect, remember, speak and are protected.",
   summary:
-    "I run [Trafactor](https://trafactor.com), my personal AI lab, where I design, build and ship my own products with a team of AI agents: a workout app that is live on the App Store, an AI exam-prep site, Telegram bots and the agent tooling that holds it all together. Before AI, I spent years in biopharma manufacturing. That is where my habit comes from: test everything, write it down, and ship nothing nobody has checked.",
+    "I am building the agentic world, where humans and AI agents live together. I run [Trafactor](https://trafactor.com), my personal AI lab, where I design, build and ship my own products with a team of AI agents: a workout app that is live on the App Store, an AI exam-prep site, Telegram bots and the agent tooling that holds it all together. Before AI, I spent years in biopharma manufacturing. That is where my habit comes from: test everything, write it down, and ship nothing nobody has checked.",
   avatarUrl: "/me.webp",
   skills: [
     "Claude Code",
