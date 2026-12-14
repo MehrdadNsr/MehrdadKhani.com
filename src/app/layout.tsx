@@ -52,7 +52,7 @@ const personJsonLd = {
   worksFor: { "@type": "Organization", name: "Trafactor", url: "https://trafactor.com/" },
   address: { "@type": "PostalAddress", addressLocality: "Toronto", addressRegion: "ON", addressCountry: "CA" },
   description: DESC,
-  sameAs: ["https://www.linkedin.com/in/Mehrdad-Khani", "https://github.com/MehrdadNsr", "https://trafactor.com/"],
+  sameAs: ["https://orcid.org/0000-0002-7286-7389", "https://www.linkedin.com/in/Mehrdad-Khani", "https://github.com/MehrdadNsr", "https://trafactor.com/"],
   knowsAbout: ["AI agents", "LLM applications", "RAG", "Workflow automation", "n8n", "Mobile apps"],
 };
 
