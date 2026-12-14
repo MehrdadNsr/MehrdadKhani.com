@@ -21,7 +21,7 @@ export default function Page() {
                 delay={BLUR_FADE_DELAY}
                 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
                 yOffset={8}
-                text="Hi, I'm Mehrdad"
+                text="Hi, I'm Mer"
               />
               <BlurFade delay={BLUR_FADE_DELAY}>
                 <p className="-mt-1 text-xs tracking-wide text-muted-foreground/80">

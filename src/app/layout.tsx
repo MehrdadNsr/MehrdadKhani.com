@@ -45,7 +45,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Mehrdad Khani",
-  alternateName: ["Mehrdad Nasrollahkhani", "Mehrdad Nasrollah Khani"],
+  alternateName: ["Mer Khani", "Mehrdad Nasrollahkhani", "Mehrdad Nasrollah Khani"],
   url: "https://mehrdadkhani.com/",
   image: "https://mehrdadkhani.com/me.webp",
   jobTitle: "Architect of the Agentic World",
