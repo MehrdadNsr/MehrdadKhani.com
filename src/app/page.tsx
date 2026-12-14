@@ -23,6 +23,11 @@ export default function Page() {
                 yOffset={8}
                 text="Hi, I'm Mehrdad"
               />
+              <BlurFade delay={BLUR_FADE_DELAY}>
+                <p className="-mt-1 text-xs tracking-wide text-muted-foreground/80">
+                  Mehrdad Nasrollahkhani
+                </p>
+              </BlurFade>
               <BlurFadeText
                 className="max-w-[600px] text-muted-foreground md:text-lg lg:text-xl"
                 delay={BLUR_FADE_DELAY}
