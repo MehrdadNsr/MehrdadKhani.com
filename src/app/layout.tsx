@@ -10,7 +10,7 @@ import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
 
-const TITLE = "Mehrdad Khani | Architect of the Agentic World";
+const TITLE = "Mer Khani | Architect of the Agentic World";
 const DESC =
   "Architect of the Agentic World. I build where humans and AI agents live together: TRAP, a next-generation internet (patents pending), Vazne (live on the App Store), CelTip, multi-agent tooling and research on agent language. Toronto.";
 const GA_ID = "G-E50PFBPNTZ";
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: DATA.name,
     locale: "en_CA",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Mehrdad Khani: AI products, agents and automation" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Mer Khani: Architect of the Agentic World" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og.png"] },
   robots: { index: true, follow: true },
@@ -44,8 +44,8 @@ export const viewport: Viewport = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Mehrdad Khani",
-  alternateName: ["Mer Khani", "Mehrdad Nasrollahkhani", "Mehrdad Nasrollah Khani"],
+  name: "Mer Khani",
+  alternateName: ["Mehrdad Khani", "Mehrdad Nasrollahkhani", "Mehrdad Nasrollah Khani"],
   url: "https://mehrdadkhani.com/",
   image: "https://mehrdadkhani.com/me.webp",
   jobTitle: "Architect of the Agentic World",

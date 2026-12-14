@@ -40,7 +40,7 @@ export type Group = {
 };
 
 export const DATA = {
-  name: "Mehrdad Khani",
+  name: "Mer Khani",
   initials: "MK",
   url: "https://mehrdadkhani.com",
   location: "Greater Toronto Area",
