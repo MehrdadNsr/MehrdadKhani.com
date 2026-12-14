@@ -145,6 +145,20 @@ export function Visual({ kind }: { kind: string }) {
           ]}
         />
       );
+    case "gaberil":
+      return (
+        <div className="absolute inset-0 flex flex-col justify-center gap-3 bg-gradient-to-br from-stone-900 via-stone-800 to-amber-950 px-5 font-mono text-[11px]">
+          <div className="flex flex-wrap gap-x-3 gap-y-1">
+            {[["kobala", "count?"], ["valure", "values?"], ["F", "F"], ["cin", "five?"]].map(([w, g], i) => (
+              <span key={w} className="v-pop flex flex-col" style={{ animationDelay: `${0.3 + i * 0.5}s` }}>
+                <span className="text-amber-200">{w}</span>
+                <span className="text-[9px] text-stone-400">{g}</span>
+              </span>
+            ))}
+          </div>
+          <span className="v-pop text-[10px] text-stone-300" style={{ animationDelay: "2.6s" }}>structure ✓ · spelling ✓ · meaning ?</span>
+        </div>
+      );
     case "lieyer":
       return (
         <div className="absolute inset-0 grid grid-cols-2 gap-2 bg-[#212121] p-4 text-[11px]">

@@ -332,6 +332,28 @@ export const GROUPS: Group[] = [
     blurb: "Things I tested because I wanted to know, then wrote up so others can check.",
     projects: [
       {
+        slug: "gaberil",
+        visual: "gaberil",
+        title: "A Language for Everyone?",
+        tagline: "Decoding Gaberil, an AI model's private language",
+        description:
+          "A base model switched to \"Gaberil, a language nobody else can read\" to hide its reasoning. I wrote a full word-by-word gloss, then ran pre-registered tests on open models: readers partly recovered the plan's structure and invented spellings were predictable, yet meanings could not be identified. Structure, spelling and meaning come apart. Preprint with pre-registrations, code and data.",
+        status: "live",
+        started: "2026-12-13",
+        liveSince: "2026-12-14",
+        href: "https://doi.org/10.5281/zenodo.25177960",
+        tags: ["Interpretability", "Emergent language", "Pre-registered", "Open data"],
+        focus: ["research", "ai"],
+        stages: [
+          { label: "Gloss of the passage", date: "2026-12-13", done: true },
+          { label: "Pilot: 2,399 invented words", date: "2026-12-14", done: true },
+          { label: "Three controlled studies", date: "2026-12-14", done: true },
+          { label: "Preprint on Zenodo", date: "2026-12-14", done: true },
+        ],
+        accent: "from-stone-800 via-amber-900 to-stone-900",
+        glyph: "ʒ",
+      },
+      {
         slug: "lieyer",
         visual: "lieyer",
         title: "ChatGPT Voice LIEyer",
