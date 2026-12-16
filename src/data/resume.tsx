@@ -332,6 +332,29 @@ export const GROUPS: Group[] = [
     blurb: "Things I tested because I wanted to know, then wrote up so others can check.",
     projects: [
       {
+        slug: "ai-dark-matter",
+        visual: "darkmatter",
+        title: "AI Dark Matter",
+        tagline: "The association cloud hidden in sparse autoencoder error",
+        description:
+          "Sparse autoencoders never rebuild a model's activations exactly; the leftover is called \"dark matter\". In pre-registered tests on Gemma 2 and Llama 3.1, part of it turned out to be the faint, just-below-threshold activity of features tied to a word's human free associates. Editing it shifted the model's preference for other associates it was never tuned on, and in Gemma 2 9B it moved a decision read through arbitrary labels. Small effects, measured carefully. Preprint with pre-registrations, code and data.",
+        status: "live",
+        started: "2026-12-14",
+        liveSince: "2026-12-15",
+        href: "https://doi.org/10.5281/zenodo.25228083",
+        tags: ["Interpretability", "Sparse autoencoders", "Pre-registered", "Open data"],
+        focus: ["research", "ai"],
+        stages: [
+          { label: "Pre-registered tests on Gemma 2", date: "2026-12-14", done: true },
+          { label: "Cross-lexical transfer, 960 new cues", date: "2026-12-14", done: true },
+          { label: "Replication on Llama 3.1", date: "2026-12-15", done: true },
+          { label: "Stricter controls and label test", date: "2026-12-15", done: true },
+          { label: "Preprint on Zenodo", date: "2026-12-15", done: true },
+        ],
+        accent: "from-slate-900 via-indigo-950 to-black",
+        glyph: "∅",
+      },
+      {
         slug: "gaberil",
         visual: "gaberil",
         title: "A Language for Everyone?",

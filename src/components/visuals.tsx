@@ -145,6 +145,18 @@ export function Visual({ kind }: { kind: string }) {
           ]}
         />
       );
+    case "darkmatter":
+      return (
+        <div className="absolute inset-0 flex flex-col justify-center gap-3 bg-gradient-to-br from-slate-950 via-indigo-950 to-black px-5 font-mono text-[11px]">
+          <span className="v-pop text-[10px] text-slate-400" style={{ animationDelay: "0.2s" }}>e = x − x̂</span>
+          <div className="flex flex-wrap gap-x-3 gap-y-1">
+            {["doctor", "nurse", "hospital", "sick"].map((w, i) => (
+              <span key={w} className="v-pop text-indigo-200" style={{ animationDelay: `${0.6 + i * 0.4}s`, opacity: 1 - i * 0.18 }}>{w}</span>
+            ))}
+          </div>
+          <span className="v-pop text-[10px] text-slate-300" style={{ animationDelay: "2.6s" }}>just below threshold · it transfers</span>
+        </div>
+      );
     case "gaberil":
       return (
         <div className="absolute inset-0 flex flex-col justify-center gap-3 bg-gradient-to-br from-stone-900 via-stone-800 to-amber-950 px-5 font-mono text-[11px]">
