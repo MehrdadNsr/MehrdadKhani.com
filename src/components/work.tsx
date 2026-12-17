@@ -97,6 +97,11 @@ function ProjectTile({ p, highlight }: { p: Project; highlight: boolean }) {
                App Store <ArrowUpRight className="size-3" />
             </a>
           )}
+          {p.play && (
+            <a href={p.play} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-0.5 text-[11px] text-white hover:bg-black">
+              Google Play <ArrowUpRight className="size-3" />
+            </a>
+          )}
           {p.href && (
             <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-0.5 text-[11px] text-white hover:bg-black">
               Visit <ArrowUpRight className="size-3" />

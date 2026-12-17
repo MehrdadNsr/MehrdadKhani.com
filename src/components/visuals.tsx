@@ -172,6 +172,29 @@ export function Visual({ kind }: { kind: string }) {
           </div>
         </div>
       );
+    case "rip":
+      return (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-[#f4efe4] px-5 text-center font-serif text-stone-900">
+          <span className="text-[9px] uppercase tracking-[0.3em] text-stone-500">Toronto Edition · Est. 2026</span>
+          <span className="text-xl font-bold leading-none tracking-tight">Rest In Print</span>
+          <span className="h-px w-3/4 bg-stone-400" />
+          <span className="v-pop text-[11px] italic" style={{ animationDelay: ".4s" }}>agent-7b, beloved process</span>
+          <span className="v-pop text-[10px] text-stone-600" style={{ animationDelay: "1.3s" }}>exited 0 · survived by 3 forks</span>
+          <span className="v-pop mt-1 rounded bg-stone-900 px-2 py-0.5 font-mono text-[9px] text-stone-100" style={{ animationDelay: "2.3s" }}>POST /api/obituary · MCP · A2A</span>
+        </div>
+      );
+    case "darkmatter":
+      return (
+        <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_50%_55%,#1e1b4b_0%,#05050f_75%)]">
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-200 px-2 py-0.5 font-mono text-[11px] font-semibold text-indigo-950 shadow-[0_0_24px_6px_rgba(165,180,252,.45)]">dog</div>
+          {[["cat", -78, -38], ["bone", 70, -44], ["leash", -88, 30], ["bark", 82, 34], ["puppy", -10, -62], ["walk", 6, 58]].map(([w, x, y], i) => (
+            <span key={w as string} className="absolute left-1/2 top-1/2" style={{ transform: `translate(calc(${x}px - 50%), calc(${y}px - 50%))` }}>
+              <span className="v-pop block font-mono text-[10px] text-indigo-200/70" style={{ animationDelay: `${0.4 + i * 0.45}s` }}>{w}</span>
+            </span>
+          ))}
+          <span className="v-pop absolute bottom-3 left-4 font-mono text-[9px] text-indigo-300/80" style={{ animationDelay: "3.4s" }}>just below the firing threshold</span>
+        </div>
+      );
     default:
       return null;
   }

@@ -44,3 +44,19 @@ The home page is indexable and up to date; the old blog addresses and /bsc stay 
 - Yandex Webmaster: site added. Verification: file public/yandex_cbf15ee77317afbd.html. The Verify button in Yandex is Mehrdad's to press (it accepts Yandex's user agreement).
 - IndexNow: key file `/47cf6a436b549232062caab0739e6308.txt` (same key on all of Mehrdad's sites; IndexNow keys are public by design). Ping changed URLs with
   `https://api.indexnow.org/indexnow?url=<URL>&key=47cf6a436b549232062caab0739e6308` (Bing, Yandex, Seznam, Naver all share IndexNow).
+
+## 2026-12-17: portfolio brought up to date (Duet)
+
+Mehrdad asked to update the site with the latest and best finished work. Checked each item against its live page or repo first.
+
+- **Vazne:** now live on the App Store and Google Play (Google Play button added to cards via a new `play` field); nearly 1,000 users with no paid promotion (his figure, Dec 16); 1,532 commits; journey adds the new AI coach (Nov 26), version 2 (Dec 2), Google Play live (Dec 10); meal plan + sleep tracking marked as next, not done.
+- **CelTip:** description now covers Writing plus Speaking, Listening and Reading on the top plan, free demo, English/Persian. The site's "7 in 10 test-takers" claim was left off on purpose.
+- **Rest In Print (new card, Products):** restinprint.studio, live since 2026-10-20, open API / MCP / A2A for bots, 305 commits; new newspaper visual.
+- **Matrix Agent Room:** 11 agents from five companies, SOP governance, approval codes; links to trafactor.com/matrix-agent-room.
+- **SOP Assistant:** 35 SOPs approved as v1.0.
+- **Video Source Finder:** exact start time, subtitles and timestamped summaries (from the repo README).
+- **AI Dark Matter (new card, Research):** Zenodo preprint 10.5281/zenodo.25228083 (public, Dec 15); new visual. Gaberil card's badge now says "Preprint".
+- About text mentions Google Play, Rest In Print and the papers; skill chip "Interpretability research" added.
+- Checked: `pnpm build` passes. `pnpm lint` has 2 errors that were already there before this change (set-state-in-effect in work.tsx).
+
+Left out on purpose: Ghostock (still a pilot), guitar-practice (basic), the private podcast/newsletter, the YouTube channel, natural-persian-conversation / ai-film-director skills (not released), the drug-shortage MCP (not built yet), TRAP, the family VPN, the Anthropic voice-mode testing (his rule: résumé only).
