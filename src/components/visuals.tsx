@@ -195,6 +195,25 @@ export function Visual({ kind }: { kind: string }) {
           <span className="v-pop absolute bottom-3 left-4 font-mono text-[9px] text-indigo-300/80" style={{ animationDelay: "3.4s" }}>just below the firing threshold</span>
         </div>
       );
+    case "trap":
+      return (
+        <div className="absolute inset-0 flex items-center justify-between bg-gradient-to-br from-slate-950 via-cyan-950 to-slate-950 px-6">
+          <span className="z-10 rounded-full bg-cyan-300/90 px-2.5 py-1 text-[10px] font-semibold text-slate-950">You</span>
+          <div className="absolute inset-x-16 top-1/2 flex -translate-y-1/2 flex-col gap-5">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="relative h-px bg-cyan-200/25">
+                <span className="absolute -top-1 left-1/2 -translate-x-1/2">
+                  <span className="v-pop block size-2 rounded-sm bg-cyan-300/80" style={{ animationDelay: `${0.4 + i * 0.5}s` }} />
+                </span>
+              </div>
+            ))}
+          </div>
+          <span className="z-10 rounded-full bg-cyan-300/90 px-2.5 py-1 text-[10px] font-semibold text-slate-950">Them</span>
+          <span className="absolute inset-x-0 bottom-3 text-center">
+            <span className="v-pop inline-block whitespace-nowrap text-[10px] text-cyan-100/80" style={{ animationDelay: "2.4s" }}>no single path carries anything readable</span>
+          </span>
+        </div>
+      );
     default:
       return null;
   }

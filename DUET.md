@@ -60,3 +60,7 @@ Mehrdad asked to update the site with the latest and best finished work. Checked
 - Checked: `pnpm build` passes. `pnpm lint` has 2 errors that were already there before this change (set-state-in-effect in work.tsx).
 
 Left out on purpose: Ghostock (still a pilot), guitar-practice (basic), the private podcast/newsletter, the YouTube channel, natural-persian-conversation / ai-film-director skills (not released), the drug-shortage MCP (not built yet), TRAP, the family VPN, the Anthropic voice-mode testing (his rule: résumé only).
+
+## 2026-12-17 (later): TRAP card
+
+Mehrdad asked for one card, "TRA Protocol (TRAP)", general level only. Added a new "Patent pending" group (after Products) with that single card: what it is, what it does, why it matters, and "three provisional patent applications filed so far, still in active development". No filing numbers, no list of what is left to file, no mechanisms beyond the one-line overview, no link (traprotocol.com only redirects to a link page, so it was left off). New abstract visual "trap". `pnpm build` passes.

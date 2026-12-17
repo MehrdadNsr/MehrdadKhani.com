@@ -198,6 +198,34 @@ export const GROUPS: Group[] = [
     ],
   },
   {
+    id: "patent-pending",
+    label: "Patent pending",
+    title: "In active development",
+    blurb: "Long-term work under patent filing. Only the outline is public for now.",
+    projects: [
+      {
+        slug: "trap",
+        visual: "trap",
+        title: "TRA Protocol (TRAP)",
+        tagline: "A next-generation internet that stays private even if encryption breaks",
+        description:
+          "A design for the next generation of the internet, built so conversations stay private even if every encryption method is broken one day. Data is split across separate paths, so no single path carries anything readable. It rests on security and anonymity: people are verified once at the entry, and inside the network nobody can tell who is talking to whom. Three provisional patent applications filed so far, and still in active development.",
+        status: "building",
+        statusNote: "3 provisionals filed",
+        started: "2026-12-03",
+        tags: ["Privacy", "Anonymity", "Networking", "Patent pending"],
+        focus: ["research"],
+        stages: [
+          { label: "Concept and design", date: "2026-12", done: true },
+          { label: "3 provisional patent applications filed", date: "2026-12", done: true },
+          { label: "Still in active development", date: "2027", approx: true, done: false },
+        ],
+        accent: "from-slate-900 via-cyan-950 to-slate-950",
+        glyph: "T",
+      },
+    ],
+  },
+  {
     id: "agents",
     label: "Agents & skills",
     title: "Agents, skills and tooling",
